@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>هنو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f4,#0f1226);--card:light-dark(#ffffff,#181c36);--ink:light-dark(#1b1a24,#f1eef8);--mute:light-dark(#6b6878,#a9a6bd);--line:light-dark(#e8e2da,#2a2f52);--gold:#c9952b;--ok:light-dark(#1f7a55,#5fd3a0)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px}
+h1{font:700 40px/1.05 "Reem Kufi",Tajawal,serif;margin:0}
+.date{color:var(--mute);font-size:15px;margin-top:4px}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{font:500 16px Tajawal,sans-serif;border:0;background:none;color:var(--ink);padding:10px 18px;border-radius:999px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,label:focus-within,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sky{margin:18px 0 8px;border-radius:22px;overflow:hidden;position:relative;height:clamp(200px,42vw,280px);background:linear-gradient(to left,#f6c6b4 0%,#8cc0ec 30%,#9fd0f2 50%,#f2b066 72%,#3a3d7a 88%,#1d2350 100%)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.sky svg text{font:700 14px Tajawal,sans-serif;paint-order:stroke;stroke:rgba(0,0,0,.25);stroke-width:3px;fill:#fff}
+.tally{display:flex;align-items:baseline;gap:10px;margin:14px 2px}
+.tally b{font:700 34px "Reem Kufi",sans-serif}
+.tally span{color:var(--mute)}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.thumb{width:56px;height:56px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;overflow:hidden;color:var(--mute);font-size:12px;text-align:center;background:var(--bg)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.row.done .thumb{border:3px solid var(--gold)}
+.name{font-weight:700;font-size:19px}
+.when{color:var(--mute);font-size:15px}
+.row.done .when{color:var(--ok)}
+.btn{font:700 16px Tajawal,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;white-space:nowrap;position:relative}
+.btn.ghost{background:none;color:var(--mute);border:1px solid var(--line)}
+.btn input{position:absolute;width:1px;height:1px;opacity:0}
+.btn[aria-busy=true]{opacity:.5;pointer-events:none}
+.note{color:var(--mute);font-size:14px;margin:14px 2px}
+.err{color:#c0392b}
+.hist{display:grid;gap:8px}
+.day{display:grid;grid-template-columns:7.5em repeat(5,minmax(0,1fr));align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.day .d{font-size:15px;color:var(--mute)}
+.day .d b{display:block;color:var(--ink);font-size:16px}
+.dot{aspect-ratio:1;max-width:46px;width:100%;justify-self:center;border-radius:50%;border:2px dashed var(--line);overflow:hidden;background:var(--bg);padding:0;cursor:default}
+.dot.on{border:2px solid var(--gold);cursor:zoom-in}
+.dot img{width:100%;height:100%;object-fit:cover;display:block}
+.heads{display:grid;grid-template-columns:7.5em repeat(5,minmax(0,1fr));gap:6px;padding:0 12px;font-size:13px;color:var(--mute);text-align:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.stat b{display:block;font:700 34px/1.1 "Reem Kufi",sans-serif}
+.stat span{color:var(--mute);font-size:15px}
+.sheet{position:fixed;inset:0;background:rgba(10,10,30,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.sheet.open{display:flex}
+.box{background:var(--card);border-radius:20px;padding:20px;max-width:420px;width:100%}
+.box p{margin:0 0 14px}
+.box img{width:100%;border-radius:14px;display:block;margin-bottom:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.gate{max-width:380px;margin:12vh auto 0;text-align:center}
+.gate h1{font-size:52px;margin-bottom:8px}
+.gate input{font:700 28px Tajawal,sans-serif;letter-spacing:.2em;text-align:center;width:100%;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:18px 0 12px;direction:ltr}
+.gate .btn{width:100%;min-height:52px;font-size:18px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:22px}
+.link{background:none;border:0;color:var(--mute);font:14px Tajawal,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+[hidden]{display:none!important}
+@media(max-width:460px){h1{font-size:34px}.day,.heads{grid-template-columns:5.2em repeat(5,minmax(0,1fr))}.row{grid-template-columns:48px minmax(0,1fr) auto;gap:10px}.thumb{width:48px;height:48px}.btn{padding:0 12px}}
+@media(prefers-reduced-motion:no-preference){.row.flash{animation:fl .9s ease}@keyframes fl{from{background:color-mix(in srgb,var(--gold) 30%,var(--card))}}}
+</style>
+</head>
+<body>
+<form class="wrap gate" id="gate" hidden>
+  <h1>هنو</h1>
+  <div class="date">اكتبي رمز العائلة مرة وحدة على هذا الجهاز</div>
+  <input id="code" inputmode="numeric" autocomplete="off" aria-label="رمز العائلة">
+  <button class="btn" id="go">دخول</button>
+  <p class="note err" id="gateErr"></p>
+</form>
+
+<div class="wrap" id="app" hidden>
+  <header>
+    <div><h1>هنو</h1><div class="date" id="date"></div></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-today" aria-selected="true">اليوم</button>
+      <button role="tab" id="t-hist" aria-selected="false">السجل</button>
+    </div>
+  </header>
+
+  <section id="v-today">
+    <div class="sky"><svg id="sky" aria-label="صلوات اليوم على قوس السماء"></svg></div>
+    <div class="tally"><b id="count">0 / 5</b><span id="countTxt"></span></div>
+    <ul class="list" id="list"></ul>
+    <p class="note" id="msg"></p>
+  </section>
+
+  <section id="v-hist" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="heads" id="heads"></div>
+    <div class="hist" id="hist"></div>
+  </section>
+
+  <div class="bar">
+    <span class="note">الصور محفوظة للعائلة، وتظهر على كل الأجهزة.</span>
+    <button class="link" id="refresh">تحديث</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="box">
+  <img id="sheetImg" alt="" hidden>
+  <p id="sheetTxt"></p>
+  <div class="acts"><button class="btn" id="sheetYes">نعم، احذفي</button><button class="btn ghost" id="sheetNo">إغلاق</button></div>
+</div></div>
+
+<script>
+{
+const URL_='https://ihwmjrwplezssdpuioxn.supabase.co/rest/v1/rpc/';
+const KEY='sb_publishable_h-s6BlKO6-QRQ2uokZ9xXg_YbLZCDEo';
+const P=[{k:'fajr',n:'الفجر'},{k:'dhuhr',n:'الظهر'},{k:'asr',n:'العصر'},{k:'maghrib',n:'المغرب'},{k:'isha',n:'العشاء'}];
+const CK='hanu-code';
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+const fmtTime=ts=>new Date(ts).toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let code='';try{code=localStorage.getItem(CK)||''}catch(e){}
+let log={};
+
+async function rpc(fn,body){
+  const r=await fetch(URL_+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok){const e=new Error((j&&j.message)||('HTTP '+r.status));e.bad=j&&j.code==='28000';throw e}
+  return j}
+
+async function load(){
+  const s=new Date();s.setDate(s.getDate()-30);
+  const rows=await rpc('hanu_log',{p_code:code,p_since:dkey(s)});
+  log={};(rows||[]).forEach(x=>{(log[x.day]=log[x.day]||{})[x.prayer]={ts:x.taken_at,img:x.img}});
+}
+function msg(t,err){const m=$('msg');m.textContent=t||'';m.classList.toggle('err',!!err)}
+
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
+  const S=360,sc=Math.max(S/im.width,S/im.height),w=im.width*sc,h=im.height*sc,c=document.createElement('canvas');c.width=c.height=S;
+  c.getContext('2d').drawImage(im,(S-w)/2,(S-h)/2,w,h);res(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(file)})}
+
+async function record(k,file,lbl){if(!file)return;
+  lbl.setAttribute('aria-busy','true');msg('جاري الحفظ…');
+  try{const img=await shrink(file);const d=today();
+    await rpc('hanu_add',{p_code:code,p_day:d,p_prayer:k,p_img:img});
+    (log[d]=log[d]||{})[k]={ts:new Date().toISOString(),img};msg('');render(k)}
+  catch(e){lbl.removeAttribute('aria-busy');if(e.bad)return logout();msg('ما انحفظت الصورة، تأكدي من الإنترنت وجربي مرة ثانية.',true)}}
+
+let pending=null;
+function openSheet(txt,img,del){pending=del;$('sheetTxt').textContent=txt;const i=$('sheetImg');i.hidden=!img;if(img)i.src=img;
+  $('sheetYes').hidden=!del;$('sheet').classList.add('open')}
+$('sheetNo').onclick=()=>$('sheet').classList.remove('open');
+$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').classList.remove('open')};
+$('sheetYes').onclick=async()=>{const k=pending,d=today();$('sheet').classList.remove('open');
+  try{await rpc('hanu_del',{p_code:code,p_day:d,p_prayer:k});if(log[d])delete log[d][k];msg('');render()}
+  catch(e){if(e.bad)return logout();msg('ما انحذفت، جربي مرة ثانية.',true)}};
+
+function renderToday(flash){
+  const d=log[today()]||{},done=P.filter(p=>d[p.k]).length;
+  $('count').textContent=`${done} / 5`;
+  $('countTxt').textContent=done===5?'ما شاء الله، اكتملت صلوات اليوم':done?'صلوات مسجّلة اليوم':'ابدئي بتسجيل أول صلاة';
+  const next=P.find(p=>!d[p.k]);
+  $('list').innerHTML=P.map(p=>{const e=d[p.k];return `<li class="row ${e?'done':''} ${flash===p.k?'flash':''}">
+    <div class="thumb">${e?`<img alt="" src="${esc(e.img)}">`:'لم تُسجّل'}</div>
+    <div><div class="name">${p.n}</div><div class="when">${e?'صلّيتِ الساعة '+esc(fmtTime(e.ts)):(next===p?'الصلاة القادمة':'—')}</div></div>
+    ${e?`<button class="btn ghost" data-del="${p.k}">حذف</button>`:`<label class="btn">سيلفي<input type="file" accept="image/*" capture="user" data-k="${p.k}"></label>`}
+  </li>`}).join('');
+  drawSky()}
+
+const sky=$('sky');
+function drawSky(){const W=sky.clientWidth,H=sky.clientHeight;if(!W)return;const d=log[today()]||{};
+  const r=Math.min(30,W/16),m=r+12,base=H-r-12,top=r+36;
+  const f=t=>({x:W-m-(W-2*m)*t,y:base-(base-top)*Math.sin(Math.PI*Math.min(t/.82,1))});
+  const pts=[.03,.33,.56,.8,1].map(f);
+  let path='';for(let t=0;t<=.82;t+=.02){const q=f(t);path+=(path?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)}
+  let s=`<defs>${P.map((p,i)=>`<clipPath id="c${i}"><circle cx="${pts[i].x}" cy="${pts[i].y}" r="${r}"/></clipPath>`).join('')}</defs>`;
+  for(let i=0;i<14;i++){const x=W*.03+((i*53)%(W*.16)),y=10+((i*37)%(H*.6));s+=`<circle cx="${x}" cy="${y}" r="${i%3?1:1.6}" fill="#fff" opacity=".8"/>`}
+  s+=`<path d="${path}" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="4 6"/>`;
+  P.forEach((p,i)=>{const e=d[p.k],c=pts[i];
+    s+=`<circle cx="${c.x}" cy="${c.y}" r="${r+4}" fill="${e?'#e2b34a':'rgba(255,255,255,.25)'}"/>`;
+    s+=e?`<image href="${esc(e.img)}" x="${c.x-r}" y="${c.y-r}" width="${2*r}" height="${2*r}" clip-path="url(#c${i})" preserveAspectRatio="xMidYMid slice"/>`
+        :`<circle cx="${c.x}" cy="${c.y}" r="${r}" fill="rgba(255,255,255,.15)" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/>`;
+    s+=`<text x="${c.x}" y="${c.y-r-12}" text-anchor="middle">${p.n}</text>`});
+  sky.innerHTML=s}
+const skyRO=new ResizeObserver(drawSky);skyRO.observe(sky);
+
+function renderHist(){
+  const days=[];for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
+  $('heads').innerHTML='<span></span>'+P.map(p=>`<span>${p.n}</span>`).join('');
+  $('hist').innerHTML=days.map((dt,i)=>{const k=dkey(dt),e=log[k]||{};
+    const lbl=i===0?'اليوم':i===1?'أمس':dt.toLocaleDateString('ar-SA',{weekday:'long'});
+    return `<div class="day"><div class="d"><b>${lbl}</b>${dt.toLocaleDateString('ar-SA',{day:'numeric',month:'short'})}</div>${P.map(p=>{const x=e[p.k];
+      return x?`<button class="dot on" data-day="${k}" data-p="${p.k}" aria-label="${p.n}"><img alt="" src="${esc(x.img)}"></button>`:`<div class="dot" title="${p.n}"></div>`}).join('')}</div>`}).join('');
+  let streak=0;for(let i=0;i<400;i++){const d=new Date();d.setDate(d.getDate()-i);const e=log[dkey(d)]||{};const full=P.every(p=>e[p.k]);
+    if(full)streak++;else if(i===0)continue;else break}
+  let tot=0,poss=0;days.slice(0,7).forEach(dt=>{const e=log[dkey(dt)]||{};tot+=P.filter(p=>e[p.k]).length;poss+=5});
+  $('stats').innerHTML=`<div class="stat"><b>${streak}</b><span>أيام متتالية كاملة</span></div><div class="stat"><b>${tot} / ${poss}</b><span>صلوات آخر ٧ أيام</span></div>`}
+$('hist').addEventListener('click',e=>{const b=e.target.closest('.dot.on');if(!b)return;const x=(log[b.dataset.day]||{})[b.dataset.p];const p=P.find(q=>q.k===b.dataset.p);
+  if(x)openSheet(`${p.n} — ${fmtTime(x.ts)}`,x.img,null)});
+
+function render(flash){renderToday(flash);renderHist()}
+
+$('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(k)record(k,e.target.files[0],e.target.closest('label'))});
+$('list').addEventListener('click',e=>{const k=e.target.dataset.del;if(!k)return;const p=P.find(x=>x.k===k);const x=(log[today()]||{})[k];
+  openSheet(`تحذفين تسجيل صلاة ${p.n} لليوم؟`,x&&x.img,k)});
+const tabs={today:$('t-today'),hist:$('t-hist')};
+function show(v){tabs.today.setAttribute('aria-selected',v==='today');tabs.hist.setAttribute('aria-selected',v==='hist');
+  $('v-today').hidden=v!=='today';$('v-hist').hidden=v!=='hist';if(v==='today')drawSky()}
+tabs.today.onclick=()=>show('today');tabs.hist.onclick=()=>show('hist');
+
+async function refresh(){msg('جاري التحميل…');try{await load();msg('');render()}catch(e){if(e.bad)return logout();msg('ما قدرت أوصل للسجل، تأكدي من الإنترنت.',true)}}
+$('refresh').onclick=refresh;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&code&&!$('app').hidden)refresh()});
+
+function logout(){code='';try{localStorage.removeItem(CK)}catch(e){}$('app').hidden=true;$('gate').hidden=false;$('gateErr').textContent='الرمز غير صحيح'}
+async function enter(){
+  $('gate').hidden=true;$('app').hidden=false;
+  $('date').textContent=new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'});
+  render();await refresh()}
+$('gate').addEventListener('submit',async e=>{e.preventDefault();const c=$('code').value.trim();if(!c)return;
+  $('go').setAttribute('aria-busy','true');$('gateErr').textContent='';
+  try{const s=new Date();await rpc('hanu_log',{p_code:c,p_since:dkey(s)});code=c;try{localStorage.setItem(CK,c)}catch(_){}enter()}
+  catch(err){$('gateErr').textContent=err.bad?'الرمز غير صحيح':'ما قدرت أتصل، تأكدي من الإنترنت.'}
+  finally{$('go').removeAttribute('aria-busy')}});
+
+if(code)enter();else $('gate').hidden=false;
+}
+</script>
+</body>
+</html>
