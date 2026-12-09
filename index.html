@@ -151,7 +151,8 @@ button:focus-visible,label:focus-within,input:focus-visible{outline:3px solid va
 <div class="sheet" id="rw" role="dialog" aria-modal="true"><div class="box reward" id="rwBox"></div></div>
 
 <script>
-{
+(function(){
+'use strict';
 const URL_='https://ihwmjrwplezssdpuioxn.supabase.co/rest/v1/rpc/';
 const KEY='sb_publishable_h-s6BlKO6-QRQ2uokZ9xXg_YbLZCDEo';
 const P=[{k:'fajr',n:'الفجر'},{k:'dhuhr',n:'الظهر'},{k:'asr',n:'العصر'},{k:'maghrib',n:'المغرب'},{k:'isha',n:'العشاء'}];
@@ -308,7 +309,7 @@ $('gate').addEventListener('submit',async e=>{e.preventDefault();const c=$('code
   finally{$('go').removeAttribute('aria-busy')}});
 
 if(code)enter();else $('gate').hidden=false;
-}
+})();
 </script>
 </body>
 </html>
