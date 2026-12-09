@@ -13,7 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf8f4,#0f1226);--card:light-dark(#ffffff,#181c36);--ink:light-dark(#1b1a24,#f1eef8);--mute:light-dark(#6b6878,#a9a6bd);--line:light-dark(#e8e2da,#2a2f52);--gold:#c9952b;--ok:light-dark(#1f7a55,#5fd3a0)}
+:root{color-scheme:light dark;--bg:#fbf8f4;--card:#ffffff;--ink:#1b1a24;--mute:#6b6878;--line:#e8e2da;--ok:#1f7a55;--gold:#c9952b}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1226;--card:#181c36;--ink:#f1eef8;--mute:#a9a6bd;--line:#2a2f52;--ok:#5fd3a0}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip}
@@ -100,7 +101,7 @@ button:focus-visible,label:focus-within,input:focus-visible{outline:3px solid va
 @keyframes pop{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.15);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:translateY(-40px);opacity:0}}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}}
 @media(max-width:460px){h1{font-size:34px}.day,.heads{grid-template-columns:5.2em repeat(5,minmax(0,1fr))}.row{grid-template-columns:48px minmax(0,1fr) auto;gap:10px}.thumb{width:48px;height:48px}.btn{padding:0 12px}}
-@media(prefers-reduced-motion:no-preference){.row.flash{animation:fl .9s ease}@keyframes fl{from{background:color-mix(in srgb,var(--gold) 30%,var(--card))}}}
+@media(prefers-reduced-motion:no-preference){.row.flash{animation:fl .9s ease}@keyframes fl{from{background:#f7e3b5}}}
 </style>
 </head>
 <body>
@@ -303,7 +304,7 @@ async function enter(){
 $('gate').addEventListener('submit',async e=>{e.preventDefault();const c=$('code').value.trim();if(!c)return;
   $('go').setAttribute('aria-busy','true');$('gateErr').textContent='';
   try{const s=new Date();await rpc('hanu_log',{p_code:c,p_since:dkey(s)});code=c;try{localStorage.setItem(CK,c)}catch(_){}enter()}
-  catch(err){$('gateErr').textContent=err.bad?'الرمز غير صحيح':'ما قدرت أتصل، تأكدي من الإنترنت.'}
+  catch(err){$('gateErr').textContent=err.bad?'الرمز غير صحيح':'ما قدرت أتصل، تأكدي من الإنترنت. ('+String(err&&(err.message||err)).slice(0,80)+')'}
   finally{$('go').removeAttribute('aria-busy')}});
 
 if(code)enter();else $('gate').hidden=false;
